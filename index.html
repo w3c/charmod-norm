@@ -588,7 +588,7 @@
 		          <td><span class="uname" translate="no">U+212B + U+0301</span>—A compatibility character (<span class="uname" translate="no">U+212B ANGSTROM SIGN</span>) followed by a combining accent (<span class="uname" translate="no">U+0301 COMBINING ACUTE ACCENT</span>)</td>
 		      </tr><tr>
 		          <td class=exampleChar>&#xFF21;&#x030A;&#x0301;</td>
-		          <td><span class="uname" translate="no">U+FF21 + U+030A + U+0301</span>— A compatibility character <span class="uname" translate="no">U+FF21 FULLWIDTH LATIN LETTER CAPITAL A</span>) followed by two combining marks (<span class="uname" translate="no">U+030A COMBINING RING ABOVE</span> and <span class="uname" translate="no">U+0301 COMBINING ACUTE ACCENT</span>)</td>
+		          <td><span class="uname" translate="no">U+FF21 + U+030A + U+0301</span>— A compatibility character <span class="uname" translate="no">U+FF21 FULLWIDTH LATIN CAPITAL LETTER A</span>) followed by two combining marks (<span class="uname" translate="no">U+030A COMBINING RING ABOVE</span> and <span class="uname" translate="no">U+0301 COMBINING ACUTE ACCENT</span>)</td>
 		      </tr>
           </table>
 
@@ -634,7 +634,7 @@
             <li class="dropExampleItem"><span class="dropExample">q&#x0307;&#x0323;<span style="font-size:75%">
                   vs.</span>q&#x0323;&#x0307;</span> <em>Order of combining marks.</em> When a base character is modified by multiple combining marks, the order of the combining marks might not represent a distinct character. Here the sequence <span class="codepoint"><span lang="en">&#x0071;</span> [<span class="uname">U+0071 LATIN SMALL LETTER Q</span>]</span> <span class="codepoint"><span lang="en">&nbsp;&#x0307;</span> [<span class="uname">U+0307 COMBINING DOT ABOVE​</span>]</span> <span class="codepoint"><span lang="en">&nbsp;&#x0323;</span> [<span class="uname">U+0323 COMBINING DOT BELOW​</span>]</span> and <span class="codepoint"><span lang="en">&#x0071;</span> [<span class="uname">U+0071 LATIN SMALL LETTER Q</span>]</span> <span class="codepoint"><span lang="en">&nbsp;&#x0323;</span> [<span class="uname">U+0323 COMBINING DOT BELOW​</span>]</span> <span class="codepoint"><span lang="en">&nbsp;&#x0307;</span> [<span class="uname">U+0307 COMBINING DOT ABOVE​</span>]</span> are equivalent, even though the combining marks are in a different order. Note that this example is chosen carefully: the dot-above character and dot-below character are on opposite "sides" of the base character. The order of combining diacritics on the same side often has a positional meaning (although there are cases where the order doesn't matter to the presentation).</li>
             <li class="dropExampleItem"><span class="dropExample">&#x2126;<span style="font-size:75%">
-                  vs.</span>&#x03a9;</span> <em>Singleton mappings.</em> These result from the need to separately encode otherwise equivalent characters to support legacy character encodings. In this example, the Ohm symbol <span class="codepoint"><span lang="en">&#x2126;</span> [<span class="uname">U+2126 OHM SYMBOL</span>]</span> is canonically equivalent (and identical in appearance) to the Greek letter Omega <span class="codepoint"><span lang="el">&#x03A9;</span> [<span class="uname">U+03A9 GREEK CAPITAL LETTER OMEGA</span>]</span>. (Another example of a singleton is <span class="codepoint"><span lang="en">&#x212B;</span> [<span class="uname">U+212B ANGSTROM SIGN</span>]</span> in the <a href="#aringExample">encoding variations example</a> above)</li>
+                  vs.</span>&#x03a9;</span> <em>Singleton mappings.</em> These result from the need to separately encode otherwise equivalent characters to support legacy character encodings. In this example, the Ohm symbol <span class="codepoint"><span lang="en">&#x2126;</span> [<span class="uname">U+2126 OHM SIGN</span>]</span> is canonically equivalent (and identical in appearance) to the Greek letter Omega <span class="codepoint"><span lang="el">&#x03A9;</span> [<span class="uname">U+03A9 GREEK CAPITAL LETTER OMEGA</span>]</span>. (Another example of a singleton is <span class="codepoint"><span lang="en">&#x212B;</span> [<span class="uname">U+212B ANGSTROM SIGN</span>]</span> in the <a href="#aringExample">encoding variations example</a> above)</li>
             <li class="dropExampleItem"><span class="dropExample">&#xac00;<span style="font-size:75%">
                   vs.</span>&#x1100;&#x1161;</span> <em>Hangul.</em> The Hangul script is
               used to write the Korean language. This script is constructed
@@ -663,7 +663,7 @@
               <table class=data>
                 <thead>
                   <tr>
-                    <th>Compatibility Equivalance</th>
+                    <th>Compatibility Equivalence</th>
                     <th style="text-align:center">Original Character</th>
                     <th></th>
                     <th style="text-align:center; width:30%">Compatibility Mapping</th>
@@ -1216,7 +1216,7 @@
 					<td></td>
 					<td><code>U+03B9 U+0308 U+0301</code></td>
 					<td></td>
-					<td><code>U+390</code></td>
+					<td><code>U+0390</code></td>
 				</tr>
 			</table>
 		</aside>
@@ -1224,7 +1224,7 @@
 		<section id="PreNormalization">
 			<h4>Why does Normalization precede Case folding?</h4>
 			
-			<p>Unicode's definitions of <strong>canonical casefold matching</strong> (rule <code>[D145]</code>) and <strong>compatibility casefold matching</strong> (rule <code>[D146]</code>) include multiple normalization steps. This increases the complexity and cost of performing caseless matching. The initial case fold step, before performing case folding, addresses a specific corner case, which is detailed in this section.</p>
+			<p>Unicode's definitions of <strong>canonical casefold matching</strong> (rule <code>[D145]</code>) and <strong>compatibility casefold matching</strong> (rule <code>[D146]</code>) include multiple normalization steps. This increases the complexity and cost of performing caseless matching. The initial NFD normalization step, before performing case folding, addresses a specific corner case, which is detailed in this section.</p>
 			
 			<p>The concluding normalization step in Unicode's casefold matching processes exists to ensure that the resulting strings are in a specific Unicode normalization form. If the resulting case folded strings are to be stored or displayed to the user, it is a good practice to ensure that denormalized sequences produced by the case fold operation are renormalized for display. However, this step is OPTIONAL in the <a href="#CanonicalFoldNormalizationStep">Unicode Canonical Case Fold Normalization Step</a> and the <a href="#CompatibilityFoldNormalizationStep">Unicode Compatibility Case Fold Normalization Step</a>, since performing an additional normalization won't change the results of a string comparison.</p>
 			
@@ -1575,11 +1575,11 @@
           be variations in implementation. One famous example is the legacy
           Japanese encoding <code class="kw">Shift_JIS</code>. Different
           transcoder implementations faced choices about how to map specific
-          byte sequences to Unicode. So the byte sequence <code>0x80.60</code>
+          byte sequences to Unicode. So the byte sequence <code>0x81.60</code>
           (<code>0x2141</code> in the JIS X 0208 character set) was mapped by
           some implementations to <span class="uname" translate="no">U+301C
             WAVE DASH</span> while others chose <span class="uname" translate="no">U+FF5E
-            FULL WIDTH TILDE</span>. This means that two reasonable,
+            FULLWIDTH TILDE</span>. This means that two reasonable,
           self-consistent, transcoders could produce different Unicode character
           sequences from the same input. The <cite>Encoding</cite> [[Encoding]]
           specification exists, in part, to ensure that Web implementations use
@@ -1729,7 +1729,7 @@ HE&#x141;&#x141;O
 			
 			<p>For each string, perform the following steps:</p>
 			<ol>
-				<li>For each Unicode code point in the string, if the code point is between <span class=uname translate=no>U+0041 LATIN CAPITAL LETTER A</span> and <span class=uname translate=no>U+005A LATIN CAPITAL LETTER Z</span> inclusive, replace it with the corresponding code point between <span class=uname translate=no>U+0061 LATIN LOWERCASE LETTER A</span> and <span class=uname translate=no>U+007A LATIN LOWERCASE LETTER Z</span>, otherwise retain the original code point.</li>
+				<li>For each Unicode code point in the string, if the code point is between <span class=uname translate=no>U+0041 LATIN CAPITAL LETTER A</span> and <span class=uname translate=no>U+005A LATIN CAPITAL LETTER Z</span> inclusive, replace it with the corresponding code point between <span class=uname translate=no>U+0061 LATIN SMALL LETTER A</span> and <span class=uname translate=no>U+007A LATIN SMALL LETTER Z</span>, otherwise retain the original code point.</li>
 				<li>Return the resulting string.</li>
 			</ol>
         </section>
@@ -2036,7 +2036,7 @@ HE&#x141;&#x141;O
       
       <p>Some specifications might wish to include additional tailoring to assist with matching in a given vocabulary. Examples of this might include removing additional textual differences described in <a href="#problemStatement">Section 2</a>, mapping together or removing characters that are part of the syntax, or performing a whitespace trim.</p>
       
-      <p>Any additional tailoring needs to avoid interfering with the way that different languages are represented in Unicode. For example, a process that attempts to remove accents from letters by decomposing the text and then removing all of the combining characters will break languages that rely on combining marks. An example of this would be the Devanagari text in <a href="#graphemeExample">Example 2</a>. (Such a process would also fail to remove all of the potential accents and probably do harm to the meaning and representation of the text.)</p>
+      <p>Any additional tailoring needs to avoid interfering with the way that different languages are represented in Unicode. For example, a process that attempts to remove accents from letters by decomposing the text and then removing all of the combining characters will break languages that rely on combining marks. An example of this would be the Devanagari text in <a href="#graphemeExample">the grapheme example</a>. (Such a process would also fail to remove all of the potential accents and probably do harm to the meaning and representation of the text.)</p>
       </section>
       
     </section>
